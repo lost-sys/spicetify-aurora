@@ -1,0 +1,102 @@
+/* Aurora — thème Spicetify
+ * Verre dépoli, coins arrondis, couleurs qui suivent la pochette
+ * (variables --aurora-* définies par l'extension extensions/aurora.js).
+ */
+
+:root {
+  --aurora-accent: var(--spice-button, #1db954);
+  --aurora-accent-rgb: 29, 185, 84;
+  --aurora-accent-dark: #0b2a16;
+  --aurora-radius: 14px;
+  --aurora-glass: rgba(18, 18, 22, 0.55);
+  --aurora-border: rgba(255, 255, 255, 0.08);
+}
+
+/* Fond général avec une lueur de la couleur d'accent */
+body,
+.main-view-container__scroll-node-child {
+  background: radial-gradient(1200px 600px at 20% -10%, rgba(var(--aurora-accent-rgb), 0.18), transparent 70%),
+              var(--spice-main) !important;
+}
+
+/* Barre de lecture en verre */
+.main-nowPlayingBar-nowPlayingBar,
+.main-appShell-playbackBar {
+  background: var(--aurora-glass) !important;
+  backdrop-filter: blur(18px) saturate(140%);
+  -webkit-backdrop-filter: blur(18px) saturate(140%);
+  border-top: 1px solid var(--aurora-border);
+}
+
+/* Barre de progression et boutons aux couleurs de la pochette */
+.playback-progressbar [role="progressbar"],
+.progress-bar__fg {
+  background: var(--aurora-accent) !important;
+  box-shadow: 0 0 12px rgba(var(--aurora-accent-rgb), 0.6);
+}
+
+.main-playButton-PlayButton {
+  background: var(--aurora-accent) !important;
+  box-shadow: 0 0 18px rgba(var(--aurora-accent-rgb), 0.45);
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+.main-playButton-PlayButton:hover {
+  transform: scale(1.06);
+  box-shadow: 0 0 26px rgba(var(--aurora-accent-rgb), 0.75);
+}
+
+/* Cartes et panneaux arrondis */
+.main-card-card,
+.main-entityHeader-container,
+.main-trackList-trackListRow,
+.main-rootlist-rootlistItem {
+  border-radius: var(--aurora-radius) !important;
+}
+.main-card-card {
+  background: var(--aurora-glass) !important;
+  border: 1px solid var(--aurora-border);
+  transition: background 0.2s ease, transform 0.2s ease;
+}
+.main-card-card:hover {
+  background: rgba(var(--aurora-accent-rgb), 0.12) !important;
+  transform: translateY(-2px);
+}
+
+/* Lignes de titres : survol en couleur d'accent */
+.main-trackList-trackListRow:hover {
+  background: rgba(var(--aurora-accent-rgb), 0.12) !important;
+}
+.main-trackList-active .main-trackList-rowTitle,
+.main-trackList-trackListRow.main-trackList-active {
+  color: var(--aurora-accent) !important;
+}
+
+/* Pochette du titre en cours : coins arrondis et ombre colorée */
+.main-nowPlayingBar-nowPlayingBar img,
+.main-coverSlotExpanded-container img {
+  border-radius: 10px;
+  box-shadow: 0 8px 24px rgba(var(--aurora-accent-rgb), 0.35);
+}
+
+/* Mode focus (raccourci Ctrl+Shift+F) : masque la barre latérale et la barre du haut */
+body.aurora-focus .main-appShell-sideBar,
+body.aurora-focus .main-topBar-topbar,
+body.aurora-focus .main-topBar-background {
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.3s ease;
+}
+body.aurora-focus .main-rootlist-wrapper,
+body.aurora-focus .Root__main-view {
+  margin-left: 0 !important;
+}
+
+/* Barre de défilement discrète */
+::-webkit-scrollbar { width: 10px; height: 10px; }
+::-webkit-scrollbar-thumb {
+  background: rgba(var(--aurora-accent-rgb), 0.35);
+  border-radius: 10px;
+  border: 3px solid transparent;
+  background-clip: padding-box;
+}
+::-webkit-scrollbar-thumb:hover { background: rgba(var(--aurora-accent-rgb), 0.6); background-clip: padding-box; }
