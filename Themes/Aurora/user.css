@@ -80,7 +80,7 @@ body,
 
 /* Mode focus (raccourci Ctrl+Shift+F) : masque la barre latérale et la barre du haut */
 body.aurora-focus .main-appShell-sideBar,
-body.aurora-focus .main-topBar-topbar,
+body.aurora-focus .main-topBar-container,
 body.aurora-focus .main-topBar-background {
   opacity: 0;
   pointer-events: none;
