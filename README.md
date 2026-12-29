@@ -50,7 +50,7 @@ Si Spotify est ouvert, ferme-le avant d'appliquer.
 - `Aurora` (vert, par défaut) : `spicetify config color_scheme Aurora`
 - `Snow` (bleu glacé, avec neige animée) : `spicetify config color_scheme Snow` puis `spicetify apply`
 
-La neige respecte l'option Windows « Réduire les animations » : si elle est activée, les flocons restent fixes.
+La neige est animée en deux couches (flocons lointains lents, flocons proches rapides), en `transform` pour rester fluide.
 
 ## Mise à jour après une mise à jour de Spotify
 
