@@ -31,17 +31,20 @@ body {
 }
 
 /* Bouton lecture de la barre uniquement (pas de carré sur les autres boutons) */
-.main-nowPlayingBar-center .main-playButton-PlayButton {
+.main-nowPlayingBar-center button[aria-label="Lecture"],
+.main-nowPlayingBar-center button[aria-label="Pause"] {
   background: linear-gradient(145deg, #ffffff, rgba(var(--aurora-accent-rgb), 0.9)) !important;
   border-radius: 50% !important;
   box-shadow: 0 6px 18px rgba(0, 0, 0, 0.4), 0 0 22px rgba(var(--aurora-accent-rgb), 0.5);
   transition: transform 0.2s var(--aurora-ease), box-shadow 0.2s var(--aurora-ease);
 }
-.main-nowPlayingBar-center .main-playButton-PlayButton:hover {
+.main-nowPlayingBar-center button[aria-label="Lecture"]:hover,
+.main-nowPlayingBar-center button[aria-label="Pause"]:hover {
   transform: scale(1.08);
   box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45), 0 0 32px rgba(var(--aurora-accent-rgb), 0.7);
 }
-.main-nowPlayingBar-center .main-playButton-PlayButton svg {
+.main-nowPlayingBar-center button[aria-label="Lecture"] svg,
+.main-nowPlayingBar-center button[aria-label="Pause"] svg {
   fill: #0b0b0f !important;
 }
 
@@ -68,26 +71,26 @@ body {
 }
 
 /* ---------- Cartes en 3D ---------- */
-.main-card-card,
+.main-card-cardContainer,
 .main-entityHeader-container {
   border-radius: var(--aurora-radius) !important;
 }
-.main-card-card {
+.main-card-cardContainer {
   background: var(--aurora-glass) !important;
   border: 1px solid var(--aurora-border);
   transform-style: preserve-3d;
   transition: transform 0.3s var(--aurora-ease), background 0.3s ease, box-shadow 0.3s ease;
 }
-.main-card-card:hover {
+.main-card-cardContainer:hover {
   background: rgba(var(--aurora-accent-rgb), 0.10) !important;
   transform: perspective(900px) rotateX(4deg) translateY(-4px) scale(1.02);
   box-shadow: 0 18px 40px rgba(0, 0, 0, 0.45), 0 0 0 1px rgba(var(--aurora-accent-rgb), 0.25);
 }
-.main-card-card img {
+.main-card-cardContainer img {
   border-radius: 10px;
   transition: transform 0.3s var(--aurora-ease), box-shadow 0.3s ease;
 }
-.main-card-card:hover img {
+.main-card-cardContainer:hover img {
   transform: translateZ(24px);
   box-shadow: 0 14px 30px rgba(0, 0, 0, 0.5);
 }
